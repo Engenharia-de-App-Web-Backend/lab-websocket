@@ -4,7 +4,7 @@
 Compreender como gerir múltiplas conexões simultâneas num servidor WebSocket e implementar o padrão de **Broadcasting** (receber uma mensagem de um cliente e retransmiti-la para todos os outros). 
 
 ## Cenário
-Vamos construir a base de uma ferramenta colaborativa (estilo Miro ou Figma). Quando um utilizador move o rato no seu ecrã, todos os outros utilizadores conectados devem ver um cursor virtual a mover-se em tempo real nas suas próprias telas.
+Vamos construir a base de uma ferramenta colaborativa (estilo Miro ou Figma). Quando um cliente move o mouse na tela, todos os outros clientes conectados devem ver um cursor virtual a mover-se em tempo real nas suas próprias telas.
 
 ---
 
