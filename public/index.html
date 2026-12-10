@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplayer Mouse Tracker</title>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #1e1e1e; color: white; font-family: sans-serif; }
+        #area-trabalho { width: 100vw; height: 100vh; position: relative; }
+        .cursor-virtual {
+            position: absolute;
+            width: 15px; height: 15px;
+            background-color: #00ff00;
+            border-radius: 50%;
+            pointer-events: none; /* Impede que o cursor virtual roube cliques */
+            transition: top 0.05s linear, left 0.05s linear;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        .cursor-label {
+            position: absolute; top: 18px; left: 18px;
+            font-size: 10px; background: rgba(0,0,0,0.5); padding: 2px 4px; border-radius: 4px;
+        }
+        #meu-id { position: absolute; top: 10px; left: 10px; background: #333; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="meu-id">A conectar...</div>
+    <div id="area-trabalho"></div>
+
+    <script>
+        const areaTrabalho = document.getElementById('area-trabalho');
+        const painelId = document.getElementById('meu-id');
+        let meuId = null;
+
+        // Objeto para armazenar as referências dos cursores dos outros utilizadores
+        const cursoresOutrosUtilizadores = {};
+
+        // TODO 4: Instanciar a conexão WebSocket apontando para o servidor local
+        // const ws = new WebSocket('ws://localhost:3000');
+
+        // Captura o movimento do mouse do próprio utilizador
+        document.addEventListener('mousemove', (evento) => {
+            if (!meuId) return; // Só envia se já tivermos um ID validado pelo servidor
+
+            const coordenadas = {
+                tipo: 'movimento',
+                id: meuId,
+                x: evento.clientX,
+                y: evento.clientY
+            };
+
+            // TODO 5: Enviar o objeto 'coordenadas' para o servidor via WebSocket.
+            // (Lembre-se de converter o objeto para string JSON antes de enviar)
+        });
+
+        // TODO 6: Escutar mensagens vindas do servidor (ws.onmessage)
+        // Quando a mensagem chegar, faça o parse do JSON.
+        // Se o tipo for 'identificacao', guarde o ID na variável 'meuId' e atualize o 'painelId'.
+        // Se o tipo for 'movimento', chame a função atualizarCursorVisitante(dados.id, dados.x, dados.y).
+        
+        
+        /**
+         * Função auxiliar para desenhar o cursor dos outros utilizadores na tela.
+         * Não precisa ser alterada, apenas invocada quando chegar uma mensagem 'movimento'.
+         */
+        function atualizarCursorVisitante(idRemetente, x, y) {
+            // Se o cursor ainda não existe no DOM, criamos um novo
+            if (!cursoresOutrosUtilizadores[idRemetente]) {
+                const elementoCursor = document.createElement('div');
+                elementoCursor.className = 'cursor-virtual';
+                
+                const label = document.createElement('div');
+                label.className = 'cursor-label';
+                label.innerText = idRemetente;
+                
+                elementoCursor.appendChild(label);
+                areaTrabalho.appendChild(elementoCursor);
+                
+                cursoresOutrosUtilizadores[idRemetente] = elementoCursor;
+            }
+
+            // Atualiza a posição (top e left) do elemento no ecrã
+            const cursor = cursoresOutrosUtilizadores[idRemetente];
+            cursor.style.left = x + 'px';
+            cursor.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
